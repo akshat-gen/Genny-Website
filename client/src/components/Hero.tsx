@@ -38,9 +38,7 @@ export default function Hero({ still }: { still: boolean }) {
               <a className="btn btn-g" href="#platform">Explore the Platform</a>
             </div>
             <div className="trust rv d5" data-rv="hero">
-              <span><span className="ms" aria-hidden="true">check_circle</span>ISO 27001 Certified</span>
               <span><span className="ms" aria-hidden="true">verified</span>ERP Agnostic (SAP/Oracle)</span>
-              <span><span className="ms" aria-hidden="true">lock</span>SOC-2 Type II</span>
             </div>
           </div>
 

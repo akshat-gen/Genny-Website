@@ -22,20 +22,42 @@ function ProductHero({ p }: { p: Product }) {
         <div className="pp-g">
           <div>
             <span className="pp-k rv d1" data-rv="p-hero"><span className="ms" aria-hidden="true">{g.icon}</span>{g.kicker}</span>
-            <h1 className="pp-h1 rv d1" data-rv="p-hero">{p.name}</h1>
+            {p.isNew && <span className="new-badge big rv d1" data-rv="p-hero">New module</span>}
+            <h1 className="pp-h1 rv d1" data-rv="p-hero">{p.name}{p.short && <span className="pp-short"> ({p.short})</span>}</h1>
             <p className="pp-tag rv d2" data-rv="p-hero">{p.tagline}</p>
             <p className="lead rv d2" data-rv="p-hero">{p.intro}</p>
             <div className="hero-cta rv d3" data-rv="p-hero">
               <a className="btn btn-p" href="#demo">Request a Demo<span className="ms" aria-hidden="true">arrow_forward</span></a>
-              <a className="btn btn-g" href="#how">See how it works</a>
+              {!p.preview && <a className="btn btn-g" href="#how">See how it works</a>}
             </div>
-            <div className="pp-jump rv d4" data-rv="p-hero">
-              <a href="#capabilities">Capabilities</a><a href="#deep-dive">Deep dive</a><a href="#case-studies">Case studies</a>
-            </div>
+            {!p.preview && (
+              <div className="pp-jump rv d4" data-rv="p-hero">
+                <a href="#capabilities">Capabilities</a><a href="#deep-dive">Deep dive</a><a href="#case-studies">Case studies</a>
+              </div>
+            )}
           </div>
           <div className="pp-viz rv d2" data-rv="p-hero">
             <ProductMock slug={p.slug} />
             <div className="illus">Illustrative example</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** For a newly added module whose full write-up is still being prepared. */
+function ComingSoon({ p }: { p: Product }) {
+  return (
+    <section className="sec s-surf" id="how" data-sec="p-how">
+      <div className="wrap">
+        <div className="soon rv" data-rv="p-how">
+          <span className="soon-i"><span className="ms" aria-hidden="true">{p.icon}</span></span>
+          <div>
+            <div className="eyebrow">Just added to Sourcing360</div>
+            <h2 className="h2">Full {p.short || p.name} details coming soon</h2>
+            <p className="lead">We are preparing the full walkthrough of {p.name}. Book a demo call to see it working on your parts today.</p>
+            <a className="btn btn-p" href="#demo">Book a Demo Call<span className="ms" aria-hidden="true">arrow_forward</span></a>
           </div>
         </div>
       </div>
@@ -186,10 +208,16 @@ export default function ProductPage() {
       {(seen, still) => (
         <>
           <ProductHero p={p} />
-          {p.slug === 'truecost' ? <TrueCost seen={!!seen.truecost} still={still} id="how" /> : <HowItWorks p={p} />}
-          <Capabilities p={p} />
-          <DeepDive p={p} />
-          <CaseStudies p={p} />
+          {p.preview ? (
+            <ComingSoon p={p} />
+          ) : (
+            <>
+              {p.slug === 'truecost' ? <TrueCost seen={!!seen.truecost} still={still} id="how" /> : <HowItWorks p={p} />}
+              <Capabilities p={p} />
+              <DeepDive p={p} />
+              <CaseStudies p={p} />
+            </>
+          )}
           <Related p={p} />
           <DemoCta />
         </>

@@ -103,6 +103,34 @@ const MOCKS: Record<string, { wide?: boolean; ui: ReactNode }> = {
       </>
     )
   },
+  npd: {
+    wide: true,
+    ui: (
+      <>
+        <div className="ui-h"><span>Programme · Bracket assembly · Rev B</span><span className="chip-s">In development</span></div>
+        <div className="route r5">
+          <span className="rt-line" /><span className="rt-fill" />
+          {['0%', '25%', '50%', '75%', '100%'].map((left, i) => <span key={left} className={'stop ex' + (i + 1)} style={{ left }} />)}
+          <span className="mover"><span className="ms">lightbulb</span></span>
+        </div>
+        <div className="route-l five"><span>Concept</span><span>Design</span><span>Prototype</span><span>Sourcing</span><span>Launch</span></div>
+      </>
+    )
+  },
+  ntd: {
+    wide: true,
+    ui: (
+      <>
+        <div className="ui-h"><span>Tool · Progressive die · T-2214</span><span className="chip-s ok">On track</span></div>
+        <div className="route r5">
+          <span className="rt-line" /><span className="rt-fill" />
+          {['0%', '25%', '50%', '75%', '100%'].map((left, i) => <span key={left} className={'stop ex' + (i + 1)} style={{ left }} />)}
+          <span className="mover"><span className="ms">construction</span></span>
+        </div>
+        <div className="route-l five"><span>Tool design</span><span>Quote</span><span>T0 trial</span><span>T1 trial</span><span>Approved</span></div>
+      </>
+    )
+  },
   esg: {
     ui: (
       <>

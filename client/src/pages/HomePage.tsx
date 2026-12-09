@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageShell from '../components/PageShell';
 import Hero from '../components/Hero';
+import ClientLogos from '../components/ClientLogos';
 import Engines from '../components/Engines';
 import QuoteJourney from '../components/QuoteJourney';
 import Architecture from '../components/Architecture';
@@ -31,6 +32,7 @@ export default function HomePage() {
       {(seen, still) => (
         <>
           <Hero still={still} />
+          <ClientLogos />
           <Engines />
           <QuoteJourney seen={!!seen.gap} still={still} />
           <Architecture seen={!!seen.platform} still={still} />

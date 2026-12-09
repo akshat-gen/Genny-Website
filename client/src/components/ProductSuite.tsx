@@ -4,13 +4,17 @@ import { GROUPS, PRODUCTS, productPath, type GroupId } from '../lib/products';
 import { alt } from '../lib/motion';
 import ProductMock from './ProductMock';
 
-const ORDER: GroupId[] = ['ops', 'cost', 'logistics', 'sustainability'];
+// Cost Intelligence leads: TrueCost is the hook, so it opens the spotlight.
+const ORDER: GroupId[] = ['cost', 'ops', 'dev', 'logistics', 'sustainability'];
 const LIST = ORDER.flatMap((g) => PRODUCTS.filter((p) => p.group === g));
+const START = Math.max(0, LIST.findIndex((p) => p.slug === 'truecost'));
 const DWELL = 3000;
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'];
+const toWords = (n: number) => WORDS[n] ?? String(n);
 
 /** Spotlight: a product list on the left, one product showcased at a time on the right. */
 export default function ProductSuite({ seen, still }: { seen: boolean; still: boolean }) {
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(START);
   const [tick, setTick] = useState(0);
   const [hold, setHold] = useState(false);
   const [barTick, setBarTick] = useState(0);
@@ -75,7 +79,7 @@ export default function ProductSuite({ seen, still }: { seen: boolean; still: bo
       <div className="wrap">
         <div className="sec-head" style={{ marginBottom: 36 }}>
           <div className="eyebrow rv" data-rv="suite">Product Suite · Sourcing360</div>
-          <h2 className="h2 rv d1" data-rv="suite">Ten modules. One platform.</h2>
+          <h2 className="h2 rv d1" data-rv="suite">{toWords(LIST.length)} modules. One platform.</h2>
         </div>
 
         <div
@@ -100,6 +104,7 @@ export default function ProductSuite({ seen, still }: { seen: boolean; still: bo
                   >
                     <span className="ms" aria-hidden="true">{item.icon}</span>
                     <span className="spot-n">{item.name}</span>
+                    {item.isNew && <span className="new-badge">New</span>}
                     {i === idx && <span className="spot-bar" aria-hidden="true"><span className={'stage-bar-i ' + (still || manual ? 'full' : alt(barTick, 'runA', 'runB'))} style={{ animationDuration: DWELL + 'ms', animationPlayState: running ? 'running' : 'paused' }} /></span>}
                   </button>
                 ))}

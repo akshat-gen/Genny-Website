@@ -76,6 +76,73 @@ export const SUITE: SuiteProduct[] = [
   }
 ];
 
+/** Header menus. Platform items jump to home-page sections; Products is built from lib/products.ts. */
+export const PLATFORM_MENU = [
+  { id: 'engines', icon: 'troubleshoot', label: 'Intelligence', text: 'What was paid vs what it should have been' },
+  { id: 'journey', icon: 'compare_arrows', label: 'Quote Journey', text: 'One quote, two very different outcomes' },
+  { id: 'platform', icon: 'account_tree', label: 'Architecture', text: 'From data to savings in five steps' },
+  { id: 'outcomes', icon: 'monitoring', label: 'Executive impact', text: 'What changes for CXOs' }
+];
+
+/**
+ * Industries, grouped by type of product so every visitor sees equal footing.
+ * (Internal GTM priority is not shown: core-manufacturing industries simply lead
+ * each group.) Aerospace & defense excluded. Used by the Industries section,
+ * the header menu and the footer.
+ */
+export const INDUSTRY_GROUPS = [
+  {
+    id: 'consumer',
+    title: 'Consumer durables & electrical',
+    icon: 'local_laundry_service',
+    badges: ['mode_fan', 'electric_bolt'],
+    industries: [
+      { icon: 'local_laundry_service', label: 'Appliances' },
+      { icon: 'heat_pump', label: 'HVAC' },
+      { icon: 'mode_fan', label: 'Motors' },
+      { icon: 'air', label: 'Compressors' },
+      { icon: 'electrical_services', label: 'Electrical equipment' },
+      { icon: 'cable', label: 'Wires & cables' }
+    ]
+  },
+  {
+    id: 'mobility',
+    title: 'Automotive, electronics & mobility',
+    icon: 'electric_car',
+    badges: ['developer_board', 'train'],
+    industries: [
+      { icon: 'directions_car', label: 'Automotive components & OEMs' },
+      { icon: 'developer_board', label: 'EMS & electronics' },
+      { icon: 'battery_charging_full', label: 'Batteries' },
+      { icon: 'train', label: 'Railway equipment' }
+    ]
+  },
+  {
+    id: 'industrial',
+    title: 'Industrial & engineered products',
+    icon: 'precision_manufacturing',
+    badges: ['settings', 'conveyor_belt'],
+    industries: [
+      { icon: 'factory', label: 'Industrial machinery' },
+      { icon: 'precision_manufacturing', label: 'Automation' },
+      { icon: 'solar_power', label: 'Renewables' },
+      { icon: 'medical_services', label: 'Medical devices' },
+      { icon: 'category', label: 'Plastics' },
+      { icon: 'inventory_2', label: 'Packaging' }
+    ]
+  }
+];
+
+/** What Genessence brings to every industry above. */
+export const INDUSTRY_LEAD = ['Should-cost', 'Sourcing', 'NPD', 'Tooling', 'Material cost', 'Procurement intelligence'];
+
+/** Industries in the header menu: one item per group, with a short preview list. */
+export const INDUSTRY_MENU = INDUSTRY_GROUPS.map((g) => ({
+  icon: g.icon,
+  label: g.title,
+  text: g.industries.slice(0, 3).map((i) => i.label.replace(' & OEMs', '')).join(', ') + '…'
+}));
+
 export const NAV = [
   { id: 'engines', label: 'Intelligence', href: '#engines' },
   { id: 'journey', label: 'Quote Journey', href: '#journey' },
@@ -93,6 +160,21 @@ export const NODES = [
 ];
 
 /** Values of every `data-sec` attribute on the page. */
-export const SECTIONS = ['hero', 'gap', 'platform', 'engines', 'sourcing', 'truecost', 'outcomes', 'industries', 'suite', 'demo', 'p-hero', 'p-how', 'p-cap', 'p-blog', 'p-cases', 'p-rel'] as const;
+export const SECTIONS = ['hero', 'gap', 'platform', 'engines', 'sourcing', 'truecost', 'outcomes', 'industries', 'suite', 'demo', 'p-hero', 'p-how', 'p-cap', 'p-blog', 'p-cases', 'p-rel', 'customers'] as const;
 export type SectionKey = (typeof SECTIONS)[number];
 
+
+/**
+ * Manufacturers working with Genessence, shown in the logo band under the hero.
+ * Logo files live in client/public/logos/ (trimmed, transparent background);
+ * w/h are the image's pixel size, used to balance wide and square marks.
+ */
+export const CLIENTS = [
+  { name: 'Amber', file: 'amber.png', w: 505, h: 200 },
+  { name: 'Sidwal', file: 'sidwal.png', w: 640, h: 114 },
+  { name: 'ILJIN', file: 'iljin.png', w: 247, h: 200 },
+  { name: 'Ascent Circuits', file: 'ascent-circuits.png', w: 390, h: 112 },
+  { name: 'Power-One Micro Systems', file: 'power-one.png', w: 640, h: 128 },
+  { name: 'PICL', file: 'picl.png', w: 250, h: 183 },
+  { name: 'Shogini Technoarts', file: 'shogini-technoarts.png', w: 460, h: 54 }
+];

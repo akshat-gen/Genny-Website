@@ -4,6 +4,7 @@ import { useScrollState } from '../hooks/useScrollState';
 import { isStill } from '../lib/motion';
 import Header from './Header';
 import Footer from './Footer';
+import CursorGlow from './CursorGlow';
 
 /** Root of every page: scroll reveal classes, header, footer and back-to-top. */
 export default function PageShell({ children }: { children: (seen: ReturnType<typeof useReveal>['seen'], still: boolean) => ReactNode }) {
@@ -18,6 +19,7 @@ export default function PageShell({ children }: { children: (seen: ReturnType<ty
 
   return (
     <div id="top" className={rootCls} ref={rootRef} style={{ width: '100%' }}>
+      <CursorGlow />
       <Header scroll={scroll} />
       <main>{children(seen, still)}</main>
       <Footer />

@@ -1,7 +1,7 @@
 // Product Suite: one entry per product. Each product gets a page at /products/<slug>.
 // Edit copy here; the page layout lives in src/pages/ProductPage.tsx.
 
-export type GroupId = 'ops' | 'logistics' | 'sustainability' | 'cost';
+export type GroupId = 'ops' | 'cost' | 'dev' | 'logistics' | 'sustainability';
 
 export interface ProductGroup {
   id: GroupId;
@@ -10,13 +10,16 @@ export interface ProductGroup {
   sub?: string;
   /** Small label shown above each product name */
   kicker: string;
+  /** One-line description in the header's Products menu */
+  blurb: string;
 }
 
 export const GROUPS: Record<GroupId, ProductGroup> = {
-  ops: { id: 'ops', title: 'Procurement Operations', icon: 'event_note', sub: '— runs the day-to-day sourcing cycle on one connected system', kicker: 'Procurement Ops' },
-  logistics: { id: 'logistics', title: 'Logistics Intelligence', icon: 'local_shipping', sub: '— cost discipline for freight and cross-border movement', kicker: 'Logistics' },
-  sustainability: { id: 'sustainability', title: 'Sustainability', icon: 'eco', kicker: 'Sustainability' },
-  cost: { id: 'cost', title: 'Cost Intelligence', icon: 'monitoring', kicker: 'Cost Intelligence' }
+  ops: { id: 'ops', title: 'Procurement Operations', icon: 'event_note', sub: '— runs the day-to-day sourcing cycle on one connected system', kicker: 'Procurement Ops', blurb: 'Run the day-to-day sourcing cycle' },
+  logistics: { id: 'logistics', title: 'Logistics Intelligence', icon: 'local_shipping', sub: '— cost discipline for freight and cross-border movement', kicker: 'Logistics', blurb: 'Freight, transport and EXIM' },
+  sustainability: { id: 'sustainability', title: 'Sustainability', icon: 'eco', kicker: 'Sustainability', blurb: 'Carbon and compliance in every award' },
+  cost: { id: 'cost', title: 'Cost Intelligence', icon: 'monitoring', kicker: 'Cost Intelligence', blurb: 'Know the fair price of every part' },
+  dev: { id: 'dev', title: 'Product Development', icon: 'design_services', kicker: 'Product Development', blurb: 'New parts and new tools, costed early' }
 };
 
 export interface Product {
@@ -35,6 +38,12 @@ export interface Product {
   capabilities: { icon: string; t: string; d: string }[];
   article: { title: string; readTime: string; sections: { h: string; p: string[] }[] };
   related: string[];
+  /** Short label for menus and lists, e.g. "NPD"; defaults to name */
+  short?: string;
+  /** Newly added module: shows a "New" badge in menus */
+  isNew?: boolean;
+  /** Full page content not written yet: the page shows the intro and a "details coming soon" note */
+  preview?: boolean;
 }
 
 export const PRODUCTS: Product[] = [
@@ -372,6 +381,38 @@ export const PRODUCTS: Product[] = [
       ]
     },
     related: ['truecost', 'spend-management', 'rfq-management']
+  }  ,
+  {
+    slug: 'npd',
+    icon: 'lightbulb',
+    name: 'New Product Development',
+    short: 'NPD',
+    isNew: true,
+    preview: true,
+    group: 'dev',
+    summary: 'Brings cost and supplier intelligence into new product development, from the first drawing to launch.',
+    tagline: 'Cost and source new parts before the design is frozen.',
+    intro: 'NPD brings sourcing into product development early: parts are costed while they are still being designed, suppliers are lined up before launch, and every stage of the programme is tracked in one place.',
+    steps: [],
+    capabilities: [],
+    article: { title: '', readTime: '', sections: [] },
+    related: ['ntd', 'truecost', 'rfq-management']
+  },
+  {
+    slug: 'ntd',
+    icon: 'construction',
+    name: 'New Tool Development',
+    short: 'NTD',
+    isNew: true,
+    preview: true,
+    group: 'dev',
+    summary: 'Tracks and costs new tooling (dies, moulds and fixtures) from quote to trial and approval.',
+    tagline: 'Every new tool, from quote to approved trial.',
+    intro: 'NTD gives tooling its own workflow: tool quotes are compared and costed, development is tracked through trials, and approval is recorded before production starts.',
+    steps: [],
+    capabilities: [],
+    article: { title: '', readTime: '', sections: [] },
+    related: ['npd', 'truecost', 'supplier-allocation']
   }
 ];
 

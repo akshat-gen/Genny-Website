@@ -5,7 +5,7 @@ import HashLink from './HashLink';
 const COLS = [
   { h: 'Platform', links: [['TrueCost Engine', '/products/truecost'], ['Sourcing360', 'suite'], ['Supplier Graph', 'engines'], ['Predictive Curves', 'engines'], ['Integrations & API', 'platform']] },
   { h: 'Solutions', links: [['BOM Cost Modeling', '/products/truecost'], ['Direct Spend Analytics', '/products/spend-management'], ['Tier-N Risk Mapping', 'engines'], ['RFQ Benchmarking', '/products/rfq-management'], ['Contract Auditing', '/products/truecost']] },
-  { h: 'Industries', links: [['Automotive & EV', 'industries'], ['Aerospace & Defense', 'industries'], ['Heavy Industrial', 'industries'], ['Semiconductors', 'industries'], ['Energy Systems', 'industries']] },
+  { h: 'Industries', links: [['Appliances & HVAC', 'industries'], ['EMS & Electronics', 'industries'], ['Automotive Components', 'industries'], ['Motors & Compressors', 'industries'], ['Electrical Equipment', 'industries']] },
   { h: 'Company', links: [['About Us', 'footer'], ['Intelligence Briefs', '/products/truecost'], ['Leadership', 'footer'], ['Security Trust Center', 'industries'], ['Contact', 'demo']] }
 ];
 
@@ -26,7 +26,6 @@ export default function Footer() {
           <div>
             <span className="wm" style={{ color: '#0B2545' }}>GEN<span className="ess">ESS</span>ENCE</span>
             <p>The Intelligence Layer for Manufacturing Procurement. Turn fragmented procurement data into sourcing decisions you can defend.</p>
-            <div className="sec-ok"><i />Defense-Grade Data Integrity · ISO-27001 Certified</div>
           </div>
           {COLS.map((c) => (
             <div key={c.h}>
