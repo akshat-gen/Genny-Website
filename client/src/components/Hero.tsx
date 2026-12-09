@@ -32,7 +32,7 @@ export default function Hero({ still }: { still: boolean }) {
               <span className="ln"><span className="ln-i">decision,</span></span>
               <span className="ln"><span className="ln-i"><span className="acc">in one place.</span></span></span>
             </h1>
-            <p className="hero-p rv d3" data-rv="hero">Sourcing360 connects your suppliers, quotes and spend, so you can see what to buy, from whom, and at what price.</p>
+            <p className="hero-p rv d3" data-rv="hero">Your ERP, supplier, cost and spend data sit in silos. Sourcing360 connects them into one intelligence layer, with savings you can measure.</p>
             <div className="hero-cta rv d4" data-rv="hero">
               <a className="btn btn-p" href="#demo">Request a Demo<span className="ms" aria-hidden="true">arrow_forward</span></a>
               <a className="btn btn-g" href="#platform">Explore the Platform</a>
