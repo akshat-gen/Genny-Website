@@ -1371,3 +1371,26 @@ a{color:#00677f}a:hover{color:#0B2545}
 @media (hover:none),(pointer:coarse){.cg-glow,.cg-sparks{display:none}}
 @media (prefers-reduced-motion:reduce){.cg-glow,.cg-sparks{display:none}}
 .cg-sparks i.on-light{background:#00A9CE;box-shadow:0 0 4px rgba(0,169,206,.45)}
+
+/* wide / ultrawide screens: logo band lines up with the 1280px page column at every width */
+.clg-in{max-width:none;padding-left:max(24px,calc((100% - 1280px) / 2 + 24px));padding-right:max(0px,calc((100% - 1440px) / 2))}
+@media (max-width:900px){.clg-in{padding-left:0;padding-right:0}}
+
+/* ---------- Our Clientele (v5): centred title over a focus-spotlight logo belt ---------- */
+.clx{position:relative;padding:34px 0 30px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;scroll-margin-top:64px}
+.gx .clx-t{display:flex;align-items:center;gap:18px;max-width:520px;margin:0 auto 18px;font-family:Inter,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.clx-t::before,.clx-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.clx-t::after{background:linear-gradient(90deg,var(--line),transparent)}
+.clx-track{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.clx-track::after{content:"";position:absolute;left:50%;top:50%;width:260px;height:110px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,169,206,.09),transparent);pointer-events:none;z-index:-1}
+.clx-belt{display:flex;width:max-content;animation:clbelt 38s linear infinite}
+.clx-track:hover .clx-belt{animation-play-state:paused}
+.gx .clx-row{display:flex;gap:12px;margin:0;padding:0 12px 0 0;list-style:none}
+.clx-card{--f:1;flex:0 0 auto;width:200px;height:96px;display:flex;align-items:center;justify-content:center}
+.clx-card img{display:block;object-fit:contain;opacity:calc(.42 + .58 * var(--f));filter:grayscale(calc(1 - var(--f)));transform:scale(calc(.88 + .2 * var(--f)));will-change:transform,opacity}
+.clx-card:hover img{opacity:1;filter:none}
+.still .clx-belt{width:auto;animation:none;justify-content:center}
+.still .clx-row[aria-hidden]{display:none}
+.gx.still .clx-row{flex-wrap:wrap;justify-content:center;padding:0}
+.still .clx-track{-webkit-mask-image:none;mask-image:none}
+@media (max-width:768px){.clx{padding:26px 0 22px}.clx-t{font-size:11px;margin-bottom:10px}.clx-card{width:150px;height:76px}.clx-belt{animation-duration:28s}}
